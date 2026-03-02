@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub Pakistan | پاکستانی طلباء کا تعلیمی ساتھی</title>
+    <meta name="description"
+        content="پاکستانی طلباء کے لیے ایک جدید تعلیمی پلیٹ فارم: نوٹس، اے آئی اسسٹنٹ، اور فری لانسنگ گائیڈ لائنز۔">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">StudentHub <span>Pakistan</span></div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">ہوم</a></li>
+                <li><a href="#notes">نوٹس میکر</a></li>
+                <li><a href="#ai-agent">اے آئی اسسٹنٹ</a></li>
+                <li><a href="#business-guide">فری لانسنگ گائیڈ</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <button id="theme-btn">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- Home Section -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>پاکستانی طلباء کے لیے <span>جدید تعلیمی</span> پلیٹ فارم</h1>
+                <p>اپنے نوٹس بنائیں، اے آئی سے مدد لیں، اور فری لانسنگ کی دنیا میں قدم رکھیں۔ سب کچھ ایک ہی جگہ پر۔</p>
+                <div class="hero-btns">
+                    <button class="btn primary" onclick="navigateTo('notes')">نوٹس بنانا شروع کریں</button>
+                    <button class="btn secondary" onclick="navigateTo('business-guide')">فری لانسنگ سیکھیں</button>
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>نوٹس میکر</h3>
+                    <p>آسانی سے اپنے سبجیکٹ کے نوٹس بنائیں اور محفوظ کریں۔</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🤖</div>
+                    <h3>اے آئی ایجنٹ</h3>
+                    <p>مشکل تصورات کو سمجھنے کے لیے اپنے اسسٹنٹ سے سوال کریں۔</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💼</div>
+                    <h3>کاروباری رہنمائی</h3>
+                    <p>فائور اور اپ ورک پر کام کرنے کے عملی طریقے سیکھیں۔</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="page">
+            <div class="section-header">
+                <h2>نوٹس میکر ٹول</h2>
+                <button class="btn primary" id="new-note-btn">+ نیا نوٹ</button>
+            </div>
+            <div class="notes-container">
+                <aside class="notes-sidebar">
+                    <div class="search-box">
+                        <input type="text" id="note-search" placeholder="نوٹس تلاش کریں...">
+                    </div>
+                    <ul id="notes-list">
+                        <!-- Notes will be listed here -->
+                    </ul>
+                </aside>
+                <div class="note-editor">
+                    <div class="editor-controls">
+                        <input type="text" id="note-title" placeholder="عنوان یہاں لکھیں...">
+                        <select id="note-category">
+                            <option value="General">جنرل</option>
+                            <option value="Physics">فزکس</option>
+                            <option value="Math">میتھ</option>
+                            <option value="Computer">کمپیوٹر</option>
+                            <option value="Business">بزنس</option>
+                        </select>
+                        <button class="btn icon-btn" id="save-note" title="محفوظ کریں">💾</button>
+                        <button class="btn icon-btn" id="delete-note" title="حذف کریں"
+                            style="background: rgba(239, 68, 68, 0.2); color: #ef4444;">🗑️</button>
+                        <button class="btn primary" id="ai-generate-btn"
+                            style="padding: 0.5rem 1rem; font-size: 0.9rem; margin: 0 5px;">✨ AI سے نوٹ بنائیں</button>
+                        <button class="btn icon-btn" id="download-pdf" title="پی ڈی ایف ڈاؤن لوڈ">📄</button>
+                    </div>
+                    <div id="ai-loader" class="loader-container"
+                        style="display: none; text-align: center; padding: 10px;">
+                        <div class="spinner"></div>
+                        <p style="font-size: 0.9rem; color: var(--primary-light);">AI آپ کے لیے نوٹ تیار کر رہا ہے...
+                        </p>
+                    </div>
+                    <textarea id="note-content" placeholder="اپنی پڑھائی کے نوٹس یہاں لکھنا شروع کریں..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Agent Section -->
+        <section id="ai-agent" class="page">
+            <div class="ai-container">
+                <div class="ai-header">
+                    <h2>ذہین اے آئی اسسٹنٹ</h2>
+                    <p>آپ کے تعلیمی سوالات کے جوابات دینے کے لیے حاضر ہے۔</p>
+                </div>
+                <div class="chat-window" id="chat-window">
+                    <div class="message ai">
+                        <p>السلام علیکم! میں آپ کا تعلیمی اسسٹنٹ ہوں۔ میں آپ کی پڑھائی میں کیسے مدد کر سکتا ہوں؟</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="اپنا سوال یہاں لکھیں...">
+                    <button id="send-btn">بھیجیں</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Guide Section -->
+        <section id="business-guide" class="page">
+            <div class="guide-header">
+                <h2>کاروباری پلیٹ فارم گائیڈنس</h2>
+                <p>فری لانسنگ شروع کرنے اور کامیاب ہونے کے لیے مکمل گائیڈ۔</p>
+            </div>
+            <div class="guide-tabs">
+                <button class="tab-btn active" onclick="showGuide('fiverr')">Fiverr</button>
+                <button class="tab-btn" onclick="showGuide('upwork')">Upwork</button>
+                <button class="tab-btn" onclick="showGuide('tips')">جنرل ٹپس</button>
+            </div>
+            <div class="guide-content" id="guide-content">
+                <!-- Guide content will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StudentHub Pakistan - پاکستانی طلباء کی خدمت کے لیے وقف</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
